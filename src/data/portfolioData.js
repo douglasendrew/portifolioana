@@ -9,7 +9,7 @@ export const PROFILE = {
   whatsappNumber: "5511970712070",
   whatsappMessage:
     "Olá Ana! Vi seu portfólio e gostaria de conversar sobre um projeto/oportunidade.",
-  location: "São Paulo, SP — Brasil",
+  location: "São Paulo, SP - Brasil",
   email: "ana.lima.dev@gmail.com",
 };
 

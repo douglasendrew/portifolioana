@@ -18,7 +18,7 @@ export function Navbar() {
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 40);
+      setScrolled(window.scrollY > window.innerHeight * 0.8);
 
       const scrollPos = window.scrollY + 180;
       for (let i = NAV_LINKS.length - 1; i >= 0; i--) {
@@ -37,10 +37,12 @@ export function Navbar() {
 
   return (
     <motion.header
-      initial={{ y: -80, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed top-4 left-0 right-0 z-40 mx-auto max-w-5xl px-4 sm:px-6"
+      initial={{ y: -100, opacity: 0 }}
+      animate={scrolled ? { y: 0, opacity: 1 } : { y: -100, opacity: 0 }}
+      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+      className={`fixed top-4 left-0 right-0 z-40 mx-auto max-w-5xl px-4 sm:px-6 ${
+        scrolled ? "pointer-events-auto" : "pointer-events-none"
+      }`}
     >
       <nav
         className={`relative flex items-center justify-between rounded-full border px-4 py-2 transition-all duration-500 ${
